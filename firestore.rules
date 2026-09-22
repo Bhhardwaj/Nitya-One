@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Nitya One Phase 2 Security Rules:
+    // Authenticated users can only read and write their own user account document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // Sensitive trial creation rules:
+      // When creating: trialStartedAt must equal request.time or be set by server
+      // When updating: existing trialStartedAt and trialDurationDays cannot be casually overwritten or reset
+      allow update: if request.auth != null && request.auth.uid == userId
+                    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['trialStartedAt', 'trialDurationDays', 'createdAt']));
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer subtle orbit ring -->
+    <path
+        android:pathData="M 54, 28 A 26,26 0 1,1 53.9, 28 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#55818CF8"
+        android:fillColor="#00000000" />
+
+    <!-- Secondary dynamic orbit ring -->
+    <path
+        android:pathData="M 54, 34 A 20,20 0 1,1 53.9, 34 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0A5B4FC"
+        android:fillColor="#00000000" />
+
+    <!-- Luminous core circle with gradient -->
+    <path android:pathData="M 54, 41 A 13,13 0 1,1 53.9, 41 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="41"
+                android:startY="41"
+                android:endX="67"
+                android:endY="67"
+                android:type="linear">
+                <item android:color="#C084FC" android:offset="0.0" />
+                <item android:color="#6366F1" android:offset="0.5" />
+                <item android:color="#38BDF8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Center intelligent spark flare -->
+    <path
+        android:pathData="M 54,46 L 55.5,52.5 L 62,54 L 55.5,55.5 L 54,62 L 52.5,55.5 L 46,54 L 52.5,52.5 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Satellite orbital nodes -->
+    <path
+        android:pathData="M 54, 24 A 3,3 0 1,1 53.9, 24 Z"
+        android:fillColor="#38BDF8" />
+    <path
+        android:pathData="M 78, 54 A 2.5,2.5 0 1,1 77.9, 54 Z"
+        android:fillColor="#C084FC" />
+</vector>
